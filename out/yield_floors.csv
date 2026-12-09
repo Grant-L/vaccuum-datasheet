@@ -1,0 +1,25 @@
+measurement,law,yield_floor_v_per_m,in_schwinger_fields,basis
+xfel_2026,radiation_keyed,3.27e+18,2.47,signal-ratio limit
+xfel_2026,magnitude_keyed,3.27e+18,2.47,signal-ratio limit
+xfel_2026,invariant_keyed,,,law gives no birefringence; a polarization result cannot bound it
+pvlas_2020,radiation_keyed,,,law does not respond to this kind of bias
+pvlas_2020,magnitude_keyed,2.01e+19,15.2,signal-ratio limit
+pvlas_2020,invariant_keyed,,,law gives no birefringence; a polarization result cannot bound it
+muonic_h_2013,radiation_keyed,,,law does not respond to this kind of bias
+muonic_h_2013,magnitude_keyed,,,no conversion written yet
+muonic_h_2013,invariant_keyed,,,no conversion written yet
+u91_lamb_2005,radiation_keyed,,,law does not respond to this kind of bias
+u91_lamb_2005,magnitude_keyed,,,no conversion written yet
+u91_lamb_2005,invariant_keyed,,,no conversion written yet
+magnetar_ixpe,radiation_keyed,,,law does not respond to this kind of bias
+magnetar_ixpe,magnitude_keyed,1.5e+19,11.3,existence: the vacuum carries this bias without rupture
+magnetar_ixpe,invariant_keyed,1.5e+19,11.3,existence: the vacuum carries this bias without rupture
+slac_e144,radiation_keyed,,,law does not respond to this kind of bias
+slac_e144,magnitude_keyed,,,law does not respond to this kind of bias
+slac_e144,invariant_keyed,,,law does not respond to this kind of bias
+atlas_lbl_2019,radiation_keyed,,,law does not respond to this kind of bias
+atlas_lbl_2019,magnitude_keyed,,,law does not respond to this kind of bias
+atlas_lbl_2019,invariant_keyed,,,law does not respond to this kind of bias
+cavity_li,radiation_keyed,,,law does not respond to this kind of bias
+cavity_li,magnitude_keyed,,,law does not respond to this kind of bias
+cavity_li,invariant_keyed,,,law does not respond to this kind of bias
