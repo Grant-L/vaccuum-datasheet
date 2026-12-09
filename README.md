@@ -53,15 +53,17 @@ no birefringence.
 This is a first pass and several things are not done.
 
 - **Source status.** Each row says whether its source was opened, quoted
-  through a second paper, or recalled. Only three rows rest on opened sources.
-  Rows marked `recalled` must be checked before anything depends on them.
+  through a second paper, or recalled. Six of the eight rows rest on opened
+  sources, four of them on the abstract only. The two rows marked `recalled`
+  must be checked before anything depends on them.
 - **The XFEL paper** was read through extractions of its full text, not the PDF.
 - **Field values** for muonic hydrogen and hydrogen-like uranium are estimates
   computed here, not published numbers.
 - **No conversion exists yet** for the two atomic rows.
 - **The map covers field strength against frequency only.** Gravitational
-  potential and velocity through any medium are separate bias axes and are not
-  drawn.
+  potential and velocity are separate bias axes and are not drawn. Velocity
+  matters most: relativistic mass increase is itself a saturating response,
+  tested close to its limit in accelerators, and it belongs on the map.
 - **The magnetar row** is an existence argument and depends on emission models.
 
 ## Layout
