@@ -23,6 +23,7 @@ class ResponseLaw:
     name: str
     sectors: tuple          # bias kinds the law responds to
     birefringent: bool      # does a polarization measurement see it at all
+    hard_yield: bool        # does the response end at a finite field magnitude, whatever its source
     description: str
 
 
@@ -32,6 +33,7 @@ LAWS = (
         name="Saturating permittivity, radiation only",
         sectors=("radiation",),
         birefringent=True,
+        hard_yield=False,
         description=(
             "Elliptic saturation of the permittivity that responds to a "
             "propagating pump and not to held static fields. AVE-Core's "
@@ -43,6 +45,7 @@ LAWS = (
         name="Saturating response, any field magnitude",
         sectors=("radiation", "static_E", "static_B"),
         birefringent=True,
+        hard_yield=True,
         description=(
             "The same saturation responds to field magnitude whatever its "
             "source: radiation, static electric or static magnetic."
@@ -53,10 +56,12 @@ LAWS = (
         name="Invariant-keyed, zero birefringence (Born-Infeld class)",
         sectors=("radiation", "static_E", "static_B"),
         birefringent=False,
+        hard_yield=False,
         description=(
             "Responds only through the Lorentz invariants and gives a common "
             "index shift with no birefringence, so polarization measurements "
-            "do not bound it."
+            "do not bound it. A pure magnetic field of any strength is allowed, "
+            "so the existence of magnetars does not bound it either."
         ),
     ),
 )

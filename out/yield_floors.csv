@@ -13,7 +13,7 @@ u91_lamb_2005,magnitude_keyed,,,no conversion written yet
 u91_lamb_2005,invariant_keyed,,,no conversion written yet
 magnetar_ixpe,radiation_keyed,,,law does not respond to this kind of bias
 magnetar_ixpe,magnitude_keyed,1.5e+19,11.3,existence: the vacuum carries this bias without rupture
-magnetar_ixpe,invariant_keyed,1.5e+19,11.3,existence: the vacuum carries this bias without rupture
+magnetar_ixpe,invariant_keyed,,,law has no yield on static field magnitude; existence of the bias does not bound it
 slac_e144,radiation_keyed,,,law does not respond to this kind of bias
 slac_e144,magnitude_keyed,,,law does not respond to this kind of bias
 slac_e144,invariant_keyed,,,law does not respond to this kind of bias

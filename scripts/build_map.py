@@ -7,7 +7,6 @@ Run from the repository root:  python3 scripts/build_map.py
 """
 
 import csv
-import math
 import pathlib
 import sys
 
@@ -16,23 +15,7 @@ sys.path.insert(0, str(ROOT))
 
 from laws.response_laws import LAWS  # noqa: E402
 
-# CODATA values, SI.
-ALPHA = 7.2973525693e-3
-M_E = 9.1093837015e-31
-C = 299792458.0
-E_CHARGE = 1.602176634e-19
-HBAR = 1.054571817e-34
-H = 2 * math.pi * HBAR
-
-# Schwinger field and electron Compton frequency.
-E_S = M_E**2 * C**3 / (E_CHARGE * HBAR)
-F_COMPTON = M_E * C**2 / H
-
-# One-loop (Euler-Heisenberg) birefringence written in the common form
-# delta_n = (1/2)(E/E_y)^2. The one-loop coefficient for a probe against a
-# linearly polarized field is delta_n = (2*alpha/(15*pi)) * (E/E_S)^2,
-# so E_y(one loop) = E_S * sqrt(15*pi/(4*alpha)).
-E_Y_ONE_LOOP = E_S * math.sqrt(15 * math.pi / (4 * ALPHA))
+from constants import E_SCHWINGER as E_S, E_Y_ONE_LOOP, F_COMPTON  # noqa: E402
 
 
 def read_measurements():
@@ -55,6 +38,8 @@ def yield_floor(row, law):
         return None, "law gives no birefringence; a polarization result cannot bound it"
     if limit:
         return E_Y_ONE_LOOP / float(limit) ** 0.25, "signal-ratio limit"
+    if row["id"] == "magnetar_ixpe" and not law.hard_yield:
+        return None, "law has no yield on static field magnitude; existence of the bias does not bound it"
     if row["id"] == "magnetar_ixpe":
         return float(row["field_v_per_m"]), "existence: the vacuum carries this bias without rupture"
     return None, "no conversion written yet"

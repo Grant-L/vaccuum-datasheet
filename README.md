@@ -32,10 +32,37 @@ The one-loop (Euler-Heisenberg) prediction corresponds to `E_y` of about
 
 ## Run it
 
-    python3 scripts/build_map.py
+    pip install -r requirements.txt
+    make verify
 
-Needs Python 3 and matplotlib. It writes `out/yield_floors.csv` and
-`out/operating_point_map.png`.
+`make verify` is the one gate, and CI runs it on every push. It does four
+things:
+
+1. **Source gate** (`scripts/check_sources.py`). Every measurement row must
+   name its source and say how well it was read. A row marked `opened_quoted`
+   must carry a verbatim excerpt and the date it was read.
+2. **Constants gate** (`scripts/check_constants.py`). Physical constants are
+   typed once, in `constants.py`. A matching literal anywhere else fails.
+3. **Rebuild.** `out/yield_floors.csv`, `out/operating_point_map.png` and
+   `STATUS.md` are regenerated.
+4. **Drift check.** The build fails if the regenerated table or board differs
+   from what is committed. The figure is not compared, because rendering
+   varies between library versions.
+
+`STATUS.md` is the status board. It is generated from the data and is never
+edited by hand.
+
+### Source status
+
+| Value | Meaning |
+| --- | --- |
+| `opened_quoted` | The source was opened and the row carries a verbatim excerpt |
+| `opened_summary` | The source was opened but no verbatim excerpt was kept |
+| `via_secondary` | The figure is quoted through another paper |
+| `recalled` | From memory; not checked against any source |
+
+Excerpts in this first pass were taken through a page-reading tool and should
+be confirmed against the papers themselves.
 
 ## First-pass results
 
@@ -52,10 +79,9 @@ no birefringence.
 
 This is a first pass and several things are not done.
 
-- **Source status.** Each row says whether its source was opened, quoted
-  through a second paper, or recalled. Six of the eight rows rest on opened
-  sources, four of them on the abstract only. The two rows marked `recalled`
-  must be checked before anything depends on them.
+- **Source status.** Four of the eight rows carry a verbatim excerpt from an
+  opened source. Two were opened without an excerpt, and two are recalled.
+  The recalled rows must be checked before anything depends on them.
 - **The XFEL paper** was read through extractions of its full text, not the PDF.
 - **Field values** for muonic hydrogen and hydrogen-like uranium are estimates
   computed here, not published numbers.
@@ -71,4 +97,7 @@ This is a first pass and several things are not done.
     data/measurements.csv      layer 1
     scripts/build_map.py       layer 2
     laws/response_laws.py      layer 3
+    constants.py               the only place constants are typed
+    scripts/check_*.py         the two gates
+    scripts/build_board.py     generates STATUS.md
     out/                       generated files
